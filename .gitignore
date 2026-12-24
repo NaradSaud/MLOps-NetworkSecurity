@@ -1,3 +1,5 @@
 mlops
 .env
 logs
+__pycache__/
+*.py[cod]
