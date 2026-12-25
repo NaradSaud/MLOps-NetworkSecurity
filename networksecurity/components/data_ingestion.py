@@ -37,7 +37,7 @@ class DataIngestion:
         try:
             database_name = self.data_ingestion_config.database_name
             collection_name = self.data_ingestion_config.collection_name
-            self.mongo_client = pymongo.MongoClient(MONGO_DB_URL, tlCAFile = certifi.where())
+            self.mongo_client = pymongo.MongoClient(MONGO_DB_URL, tlsCAFile = certifi.where())
             collection = self.mongo_client[database_name][collection_name]
 
 
@@ -77,7 +77,7 @@ class DataIngestion:
             test_set.to_csv(
                 self.data_ingestion_config.testing_file_path, index = False, header = True
             )
-            logging.indo(f"exported train and test file path")
+            logging.info(f"exported train and test file path")
         except Exception as e:
             raise NetworkSecurityException (e, sys)
 
@@ -88,5 +88,6 @@ class DataIngestion:
             self.split_data_as_train_test(dataframe)
             dataingestionartifact = DataIngestionArtifact(trained_file_path=self.data_ingestion_config.training_file_path,
                                                           test_file_path=self.data_ingestion_config.testing_file_path)
+            return dataingestionartifact
         except Exception as e:
             raise NetworkSecurityException(e, sys)
